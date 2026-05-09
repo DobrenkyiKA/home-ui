@@ -59,11 +59,12 @@ export default function LandingPage() {
                         path="~/training/daily"
                         lines={[
                             { mark: '$', body: 'grok daily', tone: 'dim' },
-                            { mark: '▸', ts: '14:32:08', body: <><span className="text-accent-2">loaded</span> Q-0412 · hash-map · medium</> },
-                            { mark: '▸', ts: '14:33:14', body: <><span className="text-muted-foreground">attempt</span> 1 · <span className="text-destructive">incorrect</span> · O(n²) solution</>, tone: 'muted' },
-                            { mark: '▸', ts: '14:34:02', body: <><span className="text-warning">hint</span> think about collisions and load factor</>, tone: 'warn' },
-                            { mark: '▸', ts: '14:37:41', body: <><span className="text-accent">attempt</span> 2 · <span className="text-accent">correct</span> · O(1) amortized</>, tone: 'success' },
-                            { mark: '▸', ts: '14:37:41', body: <><span className="text-accent-2">earned</span> +50 XP · streak · day 14</> },
+                            { mark: '▸', ts: '14:32:08', body: <><span className="text-accent-2 font-bold">LOADED</span> Q-0412 · hash-map · medium</> },
+                            { mark: '▸', ts: '14:33:14', body: <><span className="text-muted-foreground font-bold">ATTEMPT</span> 1 · <span className="text-destructive font-bold">INCORRECT</span> · O(n²) solution</>, tone: 'muted' },
+                            { mark: '▸', ts: '14:34:02', body: <><span className="text-warning font-bold">HINT</span> think about collisions and load factor</>, tone: 'warn' },
+                            { mark: '▸', ts: '14:37:41', body: <><span className="text-accent font-bold">ATTEMPT</span> 2 · <span className="text-accent font-bold">CORRECT</span> · O(1) amortized</>, tone: 'success' },
+                            { mark: '▸', ts: '14:37:41', body: <><span className="text-accent-2 font-bold">EARNED</span> +50 XP · streak · day 14</> },
+                            { mark: '▸', ts: '14:37:42', body: <><span className="text-accent-2/60">PROGRESSION</span> [██████████████░░░░] 78%</> },
                         ]} 
                     />
                 }
