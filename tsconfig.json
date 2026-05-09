@@ -19,7 +19,11 @@
       }
     ],
     "paths": {
-      "@/*": ["./*"]
+      "@/*": ["./*"],
+      "ui-template": ["../ui-template/src/index.ts"],
+      "ui-template/*": ["../ui-template/src/*"],
+      "@/src": ["../ui-template/src/index.ts"],
+      "@/src/*": ["../ui-template/src/*"]
     }
   },
   "include": [

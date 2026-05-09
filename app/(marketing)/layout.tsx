@@ -1,0 +1,30 @@
+'use client'
+
+import { Navbar, Footer } from 'ui-template'
+
+export default function MarketingLayout({
+    children,
+}: {
+    children: React.ReactNode
+}) {
+    const links = [
+        { label: 'features', href: '#features' },
+        { label: 'method', href: '#method' },
+        { label: 'topics', href: '#topics' },
+        { label: 'pricing', href: '#pricing', title: 'coming soon' },
+    ]
+
+    return (
+        <div className="flex flex-col min-h-screen">
+            <Navbar 
+                links={links} 
+                onLogin={() => alert('login clicked - auth coming soon')} 
+                onRegister={() => alert('register clicked - auth coming soon')} 
+            />
+            <main className="flex-grow">
+                {children}
+            </main>
+            <Footer />
+        </div>
+    )
+}
