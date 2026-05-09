@@ -2,6 +2,7 @@ import {
     Hero, 
     Terminal, 
     Button, 
+    ButtonLink,
     Caret, 
     SectionHeader, 
     FeatureCard, 
@@ -36,7 +37,7 @@ export default function LandingPage() {
                 description="400+ interview questions with first-principles explanations, spaced repetition, and one daily drill. Built for developers who'd rather understand why an answer works than memorize that it does."
                 actions={
                     <>
-                        <Button variant="primary" tri size="lg" as="a" href="#register">start training</Button>
+                        <ButtonLink variant="primary" size="lg" href="#register" leftIcon={<span className="text-current/60 mr-0.5">▸</span>}>start training</ButtonLink>
                         <a href="#daily" className="font-mono text-sm text-muted-foreground hover:text-foreground transition-colors group">
                             view daily challenge <span className="inline-block transition-transform group-hover:translate-x-1">→</span>
                         </a>
@@ -202,7 +203,7 @@ export default function LandingPage() {
                                 footer={
                                     <>
                                         <span className="font-mono text-xs text-muted-foreground select-none">// O(n) time · O(1) space</span>
-                                        <Button variant="subtle" size="sm" tri as="a" href="#register">solve full problem</Button>
+                                        <ButtonLink variant="subtle" size="sm" href="#register" leftIcon={<span className="text-current/60 mr-0.5">▸</span>}>solve full problem</ButtonLink>
                                     </>
                                 }
                             />
@@ -287,7 +288,7 @@ export default function LandingPage() {
                 description="Join 12,000+ developers building first-principles intuition. Start your daily drill today."
                 actions={
                     <>
-                        <Button variant="primary" tri size="lg" as="a" href="#register">create account</Button>
+                        <ButtonLink variant="primary" size="lg" href="#register" leftIcon={<span className="text-current/60 mr-0.5">▸</span>}>create account</ButtonLink>
                         <a href="#daily" className="font-mono text-sm text-muted-foreground hover:text-foreground transition-colors group">
                             or try a question first <span className="inline-block transition-transform group-hover:translate-x-1">→</span>
                         </a>
