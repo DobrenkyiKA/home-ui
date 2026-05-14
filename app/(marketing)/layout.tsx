@@ -1,6 +1,6 @@
 'use client'
 
-import { Navbar, Footer } from 'ui-template'
+import { Navbar, Footer, ThemeToggle } from 'ui-template'
 
 export default function MarketingLayout({
     children,
@@ -18,6 +18,7 @@ export default function MarketingLayout({
         <div className="flex flex-col min-h-screen">
             <Navbar 
                 links={links} 
+                themeToggle={<ThemeToggle />}
                 onLogin={() => alert('login clicked - auth coming soon')} 
                 onRegister={() => alert('register clicked - auth coming soon')} 
             />
