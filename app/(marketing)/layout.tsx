@@ -1,12 +1,14 @@
 'use client'
 
 import { Navbar, Footer, ThemeToggle } from 'ui-template'
+import { useRouter } from 'next/navigation'
 
 export default function MarketingLayout({
     children,
 }: {
     children: React.ReactNode
 }) {
+    const router = useRouter()
     const links = [
         { label: 'features', href: '#features' },
         { label: 'method', href: '#method' },
@@ -20,7 +22,7 @@ export default function MarketingLayout({
                 links={links} 
                 themeToggle={<ThemeToggle />}
                 onLogin={() => alert('login clicked - auth coming soon')} 
-                onRegister={() => alert('register clicked - auth coming soon')} 
+                onRegister={() => router.push('/register')} 
             />
             <main className="flex-grow">
                 {children}
