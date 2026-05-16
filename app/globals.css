@@ -1,6 +1,6 @@
 @import "tailwindcss";
-@import "ui-template/styles/tokens.css";
-@source "ui-template/**/*.{ts,tsx}";
+@import "../../ui-template/src/styles/tokens.css";
+@source "../../ui-template/src/**/*.{ts,tsx}";
 
 /* Base resets specific to GrokInt */
 * {
