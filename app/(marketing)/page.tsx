@@ -351,12 +351,24 @@ export default function LandingPage() {
             </section>
 
             {/* CTA */}
-            <CTAStrip 
-                title={<>understand the pattern.<br />skip the cram.</>}
-                description="Join 12,000+ developers building first-principles intuition. Start your daily drill today."
+            <CTAStrip
+                title="start today. first drill takes five minutes."
+                bullets={[
+                    'no credit card',
+                    'free core',
+                    '400+ questions',
+                    '+50 XP on signup',
+                ]}
                 actions={
                     <>
-                        <ButtonLink variant="primary" size="lg" href="/register" leftIcon={<span className="text-current/60 mr-0.5">▸</span>}>create account</ButtonLink>
+                        <ButtonLink
+                            variant="primary"
+                            size="lg"
+                            href="/register"
+                            leftIcon={<span className="text-current/60 mr-0.5">▸</span>}
+                        >
+                            create account
+                        </ButtonLink>
                         <a href="#daily" className="font-mono text-sm text-muted-foreground hover:text-foreground transition-colors group">
                             or try a question first <span className="inline-block transition-transform group-hover:translate-x-1">→</span>
                         </a>
