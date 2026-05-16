@@ -139,46 +139,86 @@ export default function LandingPage() {
             <section className="py-24 bg-background border-t border-border/50" id="topics">
                 <div className="max-w-[1280px] mx-auto px-8">
                     <SectionHeader 
-                        eyebrow="curriculum" 
-                        title="400+ questions" 
-                        lede="Deep coverage across all core data structures and algorithms, organized into focused learning paths." 
+                        eyebrow="coverage" 
+                        title="what you practice" 
+                        lede="Six categories, 428 questions. Curated by engineers who've been on both sides of the whiteboard." 
                         align="center"
                     />
                     <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
                         <TopicTreeCard 
-                            title="arrays & strings" 
-                            count="128 questions" 
-                            topics={['sliding window', 'two pointers', 'prefix sum', 'string manipulation']} 
+                            title="data-structures" 
+                            totalCount={92} 
+                            topics={[
+                                { name: 'arrays · strings', count: 18 },
+                                { name: 'hash maps · sets', count: 14 },
+                                { name: 'linked lists', count: 11 },
+                                { name: 'trees · tries', count: 20 },
+                                { name: 'heaps · priority queues', count: 12 },
+                                { name: 'graphs', count: 17 },
+                            ]} 
                             href="#topics" 
                         />
                         <TopicTreeCard 
-                            title="linked lists" 
-                            count="42 questions" 
-                            topics={['fast & slow pointers', 'reversal', 'cycles', 'merging']} 
+                            title="algorithms" 
+                            totalCount={104} 
+                            topics={[
+                                { name: 'sorting · searching', count: 15 },
+                                { name: 'two pointers · sliding window', count: 14 },
+                                { name: 'recursion · backtracking', count: 18 },
+                                { name: 'dynamic programming', count: 24 },
+                                { name: 'greedy', count: 12 },
+                                { name: 'graph traversal · shortest path', count: 21 },
+                            ]} 
                             href="#topics" 
                         />
                         <TopicTreeCard 
-                            title="trees & graphs" 
-                            count="94 questions" 
-                            topics={['DFS / BFS', 'recursion', 'traversal', 'pathfinding']} 
+                            title="systems-design" 
+                            totalCount={74} 
+                            topics={[
+                                { name: 'caching · cdn', count: 12 },
+                                { name: 'load balancing', count: 9 },
+                                { name: 'queues · pub/sub', count: 11 },
+                                { name: 'rate limiting', count: 8 },
+                                { name: 'storage · sharding', count: 18 },
+                                { name: 'full systems (twitter, uber, chat)', count: 16 },
+                            ]} 
                             href="#topics" 
                         />
                         <TopicTreeCard 
-                            title="dynamic programming" 
-                            count="56 questions" 
-                            topics={['memoization', 'tabulation', 'knapsack', 'LCS']} 
+                            title="concurrency" 
+                            totalCount={48} 
+                            topics={[
+                                { name: 'threads · locks · mutexes', count: 10 },
+                                { name: 'async · promises · event loop', count: 12 },
+                                { name: 'race conditions · deadlocks', count: 9 },
+                                { name: 'channels · actors', count: 8 },
+                                { name: 'memory models · atomics', count: 9 },
+                            ]} 
                             href="#topics" 
                         />
                         <TopicTreeCard 
-                            title="sorting & searching" 
-                            count="38 questions" 
-                            topics={['binary search', 'quick sort', 'merge sort', 'heaps']} 
+                            title="databases" 
+                            totalCount={62} 
+                            topics={[
+                                { name: 'indexing · b-trees · lsm', count: 12 },
+                                { name: 'transactions · isolation', count: 11 },
+                                { name: 'joins · query planning', count: 9 },
+                                { name: 'replication · consistency', count: 14 },
+                                { name: 'normalization · modeling', count: 8 },
+                                { name: 'sql · nosql trade-offs', count: 8 },
+                            ]} 
                             href="#topics" 
                         />
                         <TopicTreeCard 
-                            title="bit manipulation" 
-                            count="24 questions" 
-                            topics={['bitwise ops', 'bit masking', 'complements', 'hamming weight']} 
+                            title="networking" 
+                            totalCount={48} 
+                            topics={[
+                                { name: 'tcp · udp · quic', count: 10 },
+                                { name: 'http · http2 · websockets', count: 11 },
+                                { name: 'dns · tls · certificates', count: 9 },
+                                { name: 'load balancers · proxies', count: 8 },
+                                { name: 'cors · csrf · auth flows', count: 10 },
+                            ]} 
                             href="#topics" 
                         />
                     </div>
