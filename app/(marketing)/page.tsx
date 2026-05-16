@@ -1,7 +1,6 @@
 import { 
     Hero, 
     Terminal, 
-    Button, 
     ButtonLink,
     Caret, 
     SectionHeader, 
@@ -83,25 +82,54 @@ export default function LandingPage() {
                             number="01" 
                             title="daily drill" 
                             description="One curated problem, rotated at 00:00 UTC. Five to fifteen minutes. Designed to be the smallest unit of consistent practice."
-                            preview={<div className="flex justify-between items-center text-[0.65rem]"><span>today</span><span className="text-foreground">Q-0412</span><span className="text-accent">+50 XP</span></div>}
+                            preview={
+                                <div className="flex items-center gap-2">
+                                    <span className="uppercase tracking-[0.08em] text-[0.64rem] text-muted-foreground">today</span>
+                                    <span className="text-foreground">Q-0412</span>
+                                    <span>·</span>
+                                    <span className="text-foreground">hash-map</span>
+                                    <span className="text-accent font-semibold ml-auto">+50 XP</span>
+                                </div>
+                            }
                         />
                         <FeatureCard 
                             number="02" 
                             title="spaced repetition" 
                             description="Missed problems resurface on an interval that widens as you get them right. A scheduler that knows what you're forgetting."
-                            preview={<div className="flex justify-between items-center text-[0.65rem]"><span>next</span><span className="text-foreground">Q-0412</span><span className="text-accent">in 3d</span></div>}
+                            preview={
+                                <div className="flex items-center gap-2">
+                                    <span className="uppercase tracking-[0.08em] text-[0.64rem] text-muted-foreground">next</span>
+                                    <span className="text-foreground">Q-0412</span>
+                                    <span>·</span>
+                                    <span className="text-foreground">review in</span>
+                                    <span className="text-accent font-semibold ml-auto">3d</span>
+                                </div>
+                            }
                         />
                         <FeatureCard 
                             number="03" 
                             title="first-principles" 
                             description="Every answer explains the why. Why hash-map lookup is amortized, not guaranteed. Why load factor matters."
-                            preview={<div className="text-center italic text-muted-foreground/60 text-[0.65rem]">explain the why</div>}
+                            preview={
+                                <div className="flex items-center gap-2">
+                                    <span className="uppercase tracking-[0.08em] text-[0.64rem] text-muted-foreground">explain</span>
+                                    <span className="text-foreground">why</span>
+                                    <span>·</span>
+                                    <span className="text-foreground">not just what</span>
+                                </div>
+                            }
                         />
                         <FeatureCard 
                             number="04" 
                             title="xp progression" 
                             description="Levels, achievements, a weekly leaderboard. Numbers that measure real progress, not cartoon fanfare."
-                            preview={<div className="flex justify-between items-center text-[0.65rem]"><span>you</span><span className="text-foreground">LV.04</span><span className="text-accent-2">+50 XP</span></div>}
+                            preview={
+                                <div className="flex items-center gap-2">
+                                    <span className="uppercase tracking-[0.08em] text-[0.64rem] text-muted-foreground">you</span>
+                                    <span className="text-foreground">LV.04</span>
+                                    <span className="text-accent-2 font-semibold ml-auto">+50 XP</span>
+                                </div>
+                            }
                         />
                     </div>
                 </div>
