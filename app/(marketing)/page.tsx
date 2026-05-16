@@ -71,13 +71,13 @@ export default function LandingPage() {
 
             {/* METHOD */}
             <section className="py-24 bg-background border-t border-border/50" id="method">
-                <div className="max-w-[1100px] mx-auto px-6">
+                <div className="max-w-[1280px] mx-auto px-8">
                     <SectionHeader 
                         eyebrow="method" 
                         title="the loop" 
                         lede="Four mechanics, one goal: build interview-grade intuition without grinding through a thousand nearly-identical problems." 
                     />
-                    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-4">
                         <FeatureCard 
                             number="01" 
                             title="daily drill" 
@@ -137,14 +137,14 @@ export default function LandingPage() {
 
             {/* TOPICS */}
             <section className="py-24 bg-background border-t border-border/50" id="topics">
-                <div className="max-w-[1100px] mx-auto px-6">
+                <div className="max-w-[1280px] mx-auto px-8">
                     <SectionHeader 
                         eyebrow="curriculum" 
                         title="400+ questions" 
                         lede="Deep coverage across all core data structures and algorithms, organized into focused learning paths." 
                         align="center"
                     />
-                    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
                         <TopicTreeCard 
                             title="arrays & strings" 
                             count="128 questions" 
@@ -187,7 +187,7 @@ export default function LandingPage() {
 
             {/* PROBLEM PREVIEW */}
             <section className="py-24 bg-background border-t border-border/50 overflow-hidden">
-                <div className="max-w-[1100px] mx-auto px-6">
+                <div className="max-w-[1280px] mx-auto px-8">
                     <div className="grid grid-cols-1 lg:grid-cols-[1fr_520px] gap-16 items-center">
                         <div>
                             <SectionHeader 
@@ -243,7 +243,7 @@ export default function LandingPage() {
 
             {/* ACTIVITY & COMPARISON */}
             <section className="py-24 bg-background border-t border-border/50">
-                <div className="max-w-[1100px] mx-auto px-6">
+                <div className="max-w-[1280px] mx-auto px-8">
                     <div className="grid grid-cols-1 lg:grid-cols-2 gap-16">
                         <div>
                             <SectionHeader 
@@ -283,7 +283,7 @@ export default function LandingPage() {
 
             {/* FAQ */}
             <section className="py-24 bg-background border-t border-border/50" id="faq">
-                <div className="max-w-[1100px] mx-auto px-6">
+                <div className="max-w-[1280px] mx-auto px-8">
                     <SectionHeader 
                         eyebrow="faq" 
                         title="common questions" 
