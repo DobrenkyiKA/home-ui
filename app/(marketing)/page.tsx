@@ -142,7 +142,6 @@ export default function LandingPage() {
                         eyebrow="coverage" 
                         title="what you practice" 
                         lede="Six categories, 428 questions. Curated by engineers who've been on both sides of the whiteboard." 
-                        align="center"
                     />
                     <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
                         <TopicTreeCard 
