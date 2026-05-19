@@ -20,7 +20,6 @@ export default function Register() {
           'Content-Type': 'application/json',
         },
         body: JSON.stringify({
-          displayName: values.displayName,
           email: values.email,
           password: values.password,
         }),
