@@ -225,57 +225,59 @@ export default function LandingPage() {
             </section>
 
             {/* PROBLEM PREVIEW */}
-            <section className="py-24 bg-background border-t border-border/50 overflow-hidden">
+            <section className="py-24 bg-background border-t border-border/50">
                 <div className="max-w-[1280px] mx-auto px-8">
-                    <div className="grid grid-cols-1 lg:grid-cols-[1fr_520px] gap-16 items-center">
-                        <div>
-                            <SectionHeader 
-                                eyebrow="preview" 
-                                title="solve in any language" 
-                                lede="Our runner supports 12 languages. The focus isn't on syntax — it's on the underlying logic that applies everywhere." 
-                            />
-                            <div className="flex flex-col gap-6 mt-8">
-                                <div className="flex items-start gap-4">
-                                    <div className="w-8 h-8 rounded-sm bg-accent/10 border border-accent/20 flex items-center justify-center font-mono text-accent text-sm shrink-0">1</div>
-                                    <p className="text-muted-foreground font-sans"><strong className="text-foreground font-semibold">interactive hints</strong> that nudge you toward the optimal time complexity without giving away the answer.</p>
-                                </div>
-                                <div className="flex items-start gap-4">
-                                    <div className="w-8 h-8 rounded-sm bg-accent/10 border border-accent/20 flex items-center justify-center font-mono text-accent text-sm shrink-0">2</div>
-                                    <p className="text-muted-foreground font-sans"><strong className="text-foreground font-semibold">complexity analysis</strong> built-in. We measure your solution against the theoretical limits of the problem.</p>
-                                </div>
-                            </div>
-                        </div>
-                        <div className="relative">
-                            <div className="absolute -inset-4 bg-accent/5 blur-3xl rounded-full" />
-                            <ProblemPreview 
-                                id="Q-0842" 
-                                title="valid anagram" 
-                                difficulty="med" 
-                                className="relative z-10"
-                                code={
-                                    <CodeSnippet>
-{`function isAnagram(s, t) {
-  if (s.length !== t.length) return false;
-  const counts = {};
-  for (let char of s) {
-    counts[char] = (counts[char] || 0) + 1;
-  }
-  for (let char of t) {
-    if (!counts[char]) return false;
-    counts[char]--;
-  }
-  return true;
-}`}
-                                    </CodeSnippet>
-                                }
-                                footer={
-                                    <>
-                                        <span className="font-mono text-xs text-muted-foreground select-none">// O(n) time · O(1) space</span>
-                                        <ButtonLink variant="subtle" size="sm" href="/register" leftIcon={<span className="text-current/60 mr-0.5">▸</span>}>solve full problem</ButtonLink>
-                                    </>
-                                }
-                            />
-                        </div>
+                    <SectionHeader 
+                        eyebrow="sample" 
+                        title="see how it feels" 
+                        lede="A real question card with a real explanation — the way every answer is written. No walls of code, no answer-key dumps." 
+                        align="center"
+                    />
+                    <div className="mt-16">
+                        <ProblemPreview 
+                            id="Q-0412"
+                            topic="hash-map"
+                            difficulty="medium"
+                            xp="+50 XP"
+                            question="Why is hash map lookup O(1) amortized, not guaranteed?"
+                            codeIllustration={
+                                <CodeSnippet>
+{`// typical hash-map lookup
+const map = new Map();
+map.set("user:1482", "ada.k");
+map.get("user:1482"); // O(1) amortized — usually.`}
+                                </CodeSnippet>
+                            }
+                            explanation={
+                                <>
+                                    <p>
+                                        The <strong>O(1)</strong> promise is about <strong>amortized cost</strong>, not worst case.
+                                        A hash map stores entries in an array of buckets. The hash function maps a key to a bucket
+                                        index; in the best case, each bucket holds exactly one entry and lookup is a single array access.
+                                    </p>
+                                    <p>
+                                        Two things break this best case. First, <strong>collisions</strong>: different keys can hash to the
+                                        same bucket. Common resolutions — chaining (linked list per bucket) or open addressing — turn a
+                                        single lookup into a small scan. As long as the <strong>load factor</strong> (entries ÷ buckets)
+                                        stays below a threshold (typically 0.75), that scan averages to constant time.
+                                    </p>
+                                    <p>
+                                        Second, <strong>rehashing</strong>: when the load factor exceeds the threshold, the map allocates
+                                        a larger backing array and re-inserts every entry. That single operation is <code>O(n)</code>. But
+                                        because it happens rarely — roughly once per <code>n</code> insertions — the cost spreads across
+                                        insertions and averages back to <code>O(1)</code>. That&apos;s the &quot;amortized&quot; part.
+                                    </p>
+                                    <p>
+                                        Worst case is still <code>O(n)</code>: pathological inputs (or a weak hash function) can force every
+                                        key into the same bucket, turning the map into a linked list. Production hash maps defend against
+                                        this with randomized hashing and tree-based collision fallbacks. Interview answer: constant time
+                                        on average, linear in the worst case, and the hash function&apos;s job is to make the worst case
+                                        vanishingly unlikely.
+                                    </p>
+                                </>
+                            }
+                            ctaHref="/register"
+                        />
                     </div>
                 </div>
             </section>
