@@ -357,7 +357,7 @@ export default function LandingPage() {
                     'no credit card',
                     'free core',
                     '400+ questions',
-                    '+50 XP on signup',
+                    'spaced repetition',
                 ]}
                 actions={
                     <>

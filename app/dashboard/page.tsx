@@ -21,7 +21,6 @@ function DashboardContent() {
               <div className="font-mono text-sm space-y-2">
                 <p className="text-accent font-bold">// welcome to grokint</p>
                 <p>your account has been initialized successfully.</p>
-                <p className="text-accent-2 font-semibold">+50 XP awarded for joining the collective.</p>
               </div>
             </Card>
           </div>
@@ -62,16 +61,16 @@ function DashboardContent() {
               </div>
               <div className="flex justify-between">
                 <span>Experience:</span>
-                <span className="text-accent-2">{isRegistered ? '50' : '0'} XP</span>
+                <span className="text-accent-2">0 XP</span>
               </div>
               <div className="w-full bg-muted h-1 rounded-full overflow-hidden">
                 <div 
                   className="bg-accent h-full transition-all duration-1000" 
-                  style={{ width: isRegistered ? '25%' : '0%' }} 
+                  style={{ width: '0%' }} 
                 />
               </div>
               <div className="pt-2 text-[0.65rem] text-muted-foreground uppercase text-center">
-                75 XP to next level
+                100 XP to next level
               </div>
             </div>
           </Card>
