@@ -1,16 +1,24 @@
 'use client'
 
-import React, { useState } from 'react'
+import React, { useState, useEffect, Suspense } from 'react'
 import { RegisterPage, type RegisterFormValues } from 'ui-template'
-import { useRouter } from 'next/navigation'
+import { useRouter, useSearchParams } from 'next/navigation'
 import { useAuth } from '@/lib/auth/auth.context'
 
 const API_URL = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:8080/api'
 
-export default function Register() {
+function RegisterContent() {
   const router = useRouter()
+  const searchParams = useSearchParams()
   const { register } = useAuth()
   const [error, setError] = useState<string | null>(null)
+
+  useEffect(() => {
+    const oauthError = searchParams.get('error')
+    if (oauthError === 'oauth_failed') {
+      setError('Social login failed. Please try again or use email registration.')
+    }
+  }, [searchParams])
 
   const handleSubmit = async (values: RegisterFormValues) => {
     setError(null)
@@ -56,5 +64,13 @@ export default function Register() {
       onLoginLink={() => router.push('/login')}
       error={error}
     />
+  )
+}
+
+export default function Register() {
+  return (
+    <Suspense fallback={<div className="min-h-screen bg-background flex items-center justify-center font-mono text-sm">Loading system...</div>}>
+      <RegisterContent />
+    </Suspense>
   )
 }

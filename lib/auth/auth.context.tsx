@@ -7,6 +7,7 @@ import * as authService from './auth.service'
 type AuthContextType = {
   state: AuthState
   register: (request: RegisterRequest) => Promise<void>
+  loginWithToken: (token: string) => void
   logout: () => Promise<void>
 }
 
@@ -53,6 +54,16 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     })
   }
 
+  function loginWithToken(token: string) {
+    const user = authService.parseUserFromToken(token)
+    setState({
+      accessToken: token,
+      user,
+      isAuthenticated: true,
+      isLoading: false,
+    })
+  }
+
   async function logout() {
     await authService.logout()
     setState({
@@ -64,7 +75,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   }
 
   return (
-    <AuthContext.Provider value={{ state, register, logout }}>
+    <AuthContext.Provider value={{ state, register, loginWithToken, logout }}>
       {children}
     </AuthContext.Provider>
   )
