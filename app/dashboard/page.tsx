@@ -1,16 +1,80 @@
 'use client'
 
-import React, { Suspense } from 'react'
-import { useSearchParams } from 'next/navigation'
-import { ConfirmHero, Card, Button } from 'ui-template'
+import React, { Suspense, useEffect, useState } from 'react'
+import { useSearchParams, useRouter } from 'next/navigation'
+import { ConfirmHero, Card, Button, AsciiSpinner } from 'ui-template'
 import Link from 'next/link'
 import { useAuth } from '@/lib/auth/auth.context'
+import { getUserProfile, UserProfile } from '@/lib/user/user.service'
 
 function DashboardContent() {
   const searchParams = useSearchParams()
-  const { state } = useAuth()
-  const user = state.user
+  const router = useRouter()
+  const { state: authState } = useAuth()
+  const user = authState.user
   const isRegistered = searchParams.get('registered') === 'true'
+
+  const [profile, setProfile] = useState<UserProfile | null>(null)
+  const [isLoading, setIsLoading] = useState(true)
+  const [error, setError] = useState<string | null>(null)
+
+  useEffect(() => {
+    if (authState.isLoading) return
+
+    if (!authState.isAuthenticated) {
+      router.push('/login')
+      return
+    }
+
+    if (authState.accessToken) {
+      getUserProfile(authState.accessToken)
+        .then((response) => {
+          setProfile(response.data)
+          setIsLoading(false)
+        })
+        .catch((err) => {
+          if (err.message === 'unauthenticated') {
+            router.push('/login')
+          } else {
+            setError('Telemetry offline. Connection unstable.')
+            setIsLoading(false)
+          }
+        })
+    }
+  }, [authState.isLoading, authState.isAuthenticated, authState.accessToken, router])
+
+  if (authState.isLoading || isLoading) {
+    return (
+      <div className="min-h-screen bg-background flex flex-col items-center justify-center p-8">
+        <div className="text-accent text-3xl">
+          <AsciiSpinner />
+        </div>
+        <p className="mt-4 font-mono text-xs text-muted-foreground animate-pulse">
+          // establishing_secure_link...
+        </p>
+      </div>
+    )
+  }
+
+  if (error) {
+    return (
+      <div className="min-h-screen bg-background flex flex-col items-center justify-center p-8">
+        <Card className="p-8 max-w-md border-warning/50 bg-warning/5">
+          <div className="font-mono text-sm space-y-4">
+            <p className="text-warning font-bold uppercase tracking-widest">[ SYSTEM_ERROR ]</p>
+            <p className="text-foreground">{error}</p>
+            <Button 
+              variant="secondary" 
+              className="w-full mt-4"
+              onClick={() => window.location.reload()}
+            >
+              Retry Connection
+            </Button>
+          </div>
+        </Card>
+      </div>
+    )
+  }
 
   return (
     <div className="min-h-screen bg-background p-8 md:p-12">
@@ -69,16 +133,16 @@ function DashboardContent() {
               </div>
               <div className="flex justify-between">
                 <span>Experience:</span>
-                <span className="text-accent-2">0 XP</span>
+                <span className="text-accent-2">{profile?.xp ?? 0} XP</span>
               </div>
               <div className="w-full bg-muted h-1 rounded-full overflow-hidden">
                 <div 
                   className="bg-accent h-full transition-all duration-1000" 
-                  style={{ width: '0%' }} 
+                  style={{ width: `${Math.min((profile?.xp ?? 0) / 100 * 100, 100)}%` }} 
                 />
               </div>
               <div className="pt-2 text-[0.65rem] text-muted-foreground uppercase text-center">
-                100 XP to next level
+                {Math.max(100 - (profile?.xp ?? 0), 0)} XP to next level
               </div>
             </div>
           </Card>
