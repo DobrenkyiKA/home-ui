@@ -46,7 +46,8 @@ export default function Register() {
   }
 
   const handleOAuth = (provider: string) => {
-    window.location.href = `${API_URL}/auth/oauth2/authorization/${provider}`
+    const gatewayUrl = API_URL.replace('/api', '')
+    window.location.href = `${gatewayUrl}/oauth2/authorization/${provider}`
   }
 
   return (
