@@ -4,9 +4,12 @@ import React, { Suspense } from 'react'
 import { useSearchParams } from 'next/navigation'
 import { ConfirmHero, Card, Button } from 'ui-template'
 import Link from 'next/link'
+import { useAuth } from '@/lib/auth/auth.context'
 
 function DashboardContent() {
   const searchParams = useSearchParams()
+  const { state } = useAuth()
+  const user = state.user
   const isRegistered = searchParams.get('registered') === 'true'
 
   return (
@@ -33,6 +36,11 @@ function DashboardContent() {
           </div>
           <div className="font-mono text-xs text-accent">
             session_status: [active]
+            {user && (
+              <span className="ml-4 text-muted-foreground">
+                user: {user.email}
+              </span>
+            )}
           </div>
         </header>
 
@@ -47,7 +55,7 @@ function DashboardContent() {
                 <p className="font-mono text-sm text-muted-foreground italic">No active drills in this sector. Check the topics tab.</p>
               </div>
               <Link href="/">
-                <Button variant="outline" className="w-full">Browse Topics</Button>
+                <Button variant="secondary" className="w-full">Browse Topics</Button>
               </Link>
             </div>
           </Card>

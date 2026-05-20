@@ -3,43 +3,42 @@
 import React, { useState } from 'react'
 import { RegisterPage, type RegisterFormValues } from 'ui-template'
 import { useRouter } from 'next/navigation'
+import { useAuth } from '@/lib/auth/auth.context'
 
 const API_URL = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:8080/api'
 
 export default function Register() {
   const router = useRouter()
+  const { register } = useAuth()
   const [error, setError] = useState<string | null>(null)
 
   const handleSubmit = async (values: RegisterFormValues) => {
     setError(null)
     
     try {
-      const response = await fetch(`${API_URL}/auth/register`, {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify({
-          email: values.email,
-          password: values.password,
-        }),
+      await register({
+        email: values.email,
+        password: values.password,
       })
 
-      if (!response.ok) {
-        const data = await response.json()
-        if (data.code === 'email_already_registered') {
-          throw new Error('This email is already registered. Please try logging in.')
-        }
-        throw new Error(data.message || 'Registration failed. Please try again later.')
-      }
-
       // Success! 
-      // In a real app, we might auto-login or redirect to a success/verify page.
-      // For now, let's redirect to dashboard as per plan.
       router.push('/dashboard?registered=true')
     } catch (err: any) {
       console.error('Registration error:', err)
-      setError(err.message)
+      
+      let message = 'Registration failed. Please try again later.'
+      
+      if (err.error) {
+        if (err.error.code === 'email_already_registered') {
+          message = 'This email is already registered. Please try logging in.'
+        } else {
+          message = err.error.message || message
+        }
+      } else if (err.message) {
+        message = err.message
+      }
+      
+      setError(message)
       // We re-throw so the form can handle its internal state (like stopping the loading spinner)
       throw err
     }
@@ -55,6 +54,7 @@ export default function Register() {
       onSubmit={handleSubmit}
       onOAuth={handleOAuth}
       onLoginLink={() => router.push('/login')}
+      error={error}
     />
   )
 }

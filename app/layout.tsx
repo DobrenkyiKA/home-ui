@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
 import './globals.css'
+import { AuthProvider } from '../lib/auth/auth.context'
 
 export const metadata: Metadata = {
     title: 'GrokInt — grok it. don\'t cram it.',
@@ -40,7 +41,9 @@ export default function RootLayout({
             />
         </head>
         <body className="min-h-full flex flex-col selection:bg-accent selection:text-accent-foreground">
-            {children}
+            <AuthProvider>
+                {children}
+            </AuthProvider>
         </body>
         </html>
     )
